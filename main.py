@@ -1,3 +1,10 @@
+"""Write a lighthearted houseplant tip after checking its basic constraints.
+
+The tip turns a familiar adult-life lapse into a playful joke. The entry gate
+keeps it short (1–160 characters and at most 25 words) and limited to one
+sentence before writing the fixed text to /output/entry.txt.
+"""
+
 from pathlib import Path
 
 TIP = "Tip: Your houseplants are not judging you; the one you forgot since March has simply stopped believing in you."

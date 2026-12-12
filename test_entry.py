@@ -21,11 +21,13 @@ class EntryTests(unittest.TestCase):
         validate_tip(".")
         validate_tip("a" + " " * 158 + ".")
 
-    def test_gate_rejects_empty_and_overlong_tips(self):
-        for tip in ("", "a" * 160 + "."):
-            with self.subTest(tip_length=len(tip)):
-                with self.assertRaises(SystemExit):
-                    validate_tip(tip)
+    def test_gate_rejects_empty_text(self):
+        with self.assertRaises(SystemExit):
+            validate_tip("")
+
+    def test_gate_rejects_more_than_160_characters(self):
+        with self.assertRaises(SystemExit):
+            validate_tip("a" * 160 + ".")
 
     def test_gate_rejects_more_than_25_words(self):
         with self.assertRaises(SystemExit):
